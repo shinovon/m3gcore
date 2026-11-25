@@ -1,0 +1,1 @@
+Experimental port of m3gcore from Symbian^3 sources to 9.3
