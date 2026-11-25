@@ -213,3 +213,14 @@ static M3G_INLINE const ObjectVFTable *m3gGetVFTable(const Object *obj)
     return (const ObjectVFTable*) m3gc_vfTable[obj->classID];
 }
 
+#if !defined __ARMCC_4_0__ && defined EKA2
+extern int __aeabi_uidivmod(unsigned int a, unsigned int b);
+extern int __aeabi_idivmod(int a, int b);
+int __aeabi_idiv(int a, int b) {
+	return __aeabi_idivmod(a, b);
+}
+
+int __aeabi_uidiv(unsigned int a, unsigned int b) {
+	return __aeabi_uidivmod(a, b);
+}
+#endif

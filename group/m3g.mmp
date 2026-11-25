@@ -23,7 +23,7 @@ UID             0x1000008D 0x101F87E1
 MACRO           M3G_TARGET_SYMBIAN
 MACRO           M3G_BUILD_DLL
 
-CAPABILITY      CAP_GENERAL_DLL
+CAPABILITY      All -tcb //CAP_GENERAL_DLL
 
 // Modify default options to optimize for speed over size in this module.
 OPTION ARMCC -O3

@@ -94,7 +94,7 @@ extern "C" void m3gLogMessage(const char *format, ...)
     }
     else if (err == KErrNotFound) {
         if (file.Create(fileSrv, KFileName, accessMode) != KErrNone) {
-            fileSrv.Close();
+            ((RHandleBase) fileSrv).Close();
             return;
         }
     }
