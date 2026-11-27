@@ -31,8 +31,8 @@ OPTION ARMCC -Otime
 ALWAYS_BUILD_AS_ARM
 
 // Uncomment the following flags to enable ARMv6 and/or VFP optimizations.
-//#define __ARMV6_SUPPORT
-//#define __VFPV2_SUPPORT
+#define __ARMV6_SUPPORT
+#define __VFPV2_SUPPORT
 
 #ifdef __ARMV6_SUPPORT
 MACRO			M3G_HW_ARMV6
@@ -44,6 +44,8 @@ MACRO			M3G_HW_FLOAT
 MACRO			M3G_HW_FLOAT_VFPV2
 OPTION_REPLACE ARMCC --fpu softvfp+vfpv2 --fpmode fast
 #endif
+
+//MACRO M3G_SOFT_FLOAT
 
 
 #if defined(UDEB)
