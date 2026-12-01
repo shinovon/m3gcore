@@ -93,6 +93,7 @@ extern "C" M3Gbool m3gglGetNativeBitmapParams(M3GNativeBitmap bitmap,
     TSize size = pBitmap->SizeInPixels();
     *width = size.iWidth;
     *height = size.iHeight;
+    M3G_LOG4(M3G_LOG_RENDERING, "Bitmap size: %dx%d, format: %d -> %d\n", *width, *height, pBitmap->DisplayMode(), *format);
     
     return M3G_TRUE;
 }

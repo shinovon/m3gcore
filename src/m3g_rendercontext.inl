@@ -286,6 +286,8 @@ static EGLSurface m3gCreateBitmapSurface(M3Genum format,
 #   if defined(M3G_DEBUG)
     {
         EGLint err = eglGetError();
+        M3G_LOG1(M3G_LOG_WARNINGS, "err 0x%08X\n",
+                 (unsigned) err);
         M3G_ASSERT(err == EGL_SUCCESS || err == EGL_BAD_ALLOC);
     }
 #   endif
