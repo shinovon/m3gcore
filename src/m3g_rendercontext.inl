@@ -1337,8 +1337,9 @@ static void m3gMakeGLCurrent(RenderContext *ctx)
             eglGetConfigAttrib(eglGetCurrentDisplay(),
                                (EGLConfig) param, EGL_CONFIG_CAVEAT,
                                &param);
-            ctx->accelerated = (param == EGL_NONE);
+//            ctx->accelerated = (param == EGL_NONE);
         }
+        ctx->accelerated = M3G_FALSE;
     }
     else {
         eglMakeCurrent(eglGetDisplay(EGL_DEFAULT_DISPLAY), NULL, NULL, NULL);
