@@ -1,1 +1,1 @@
-Experimental port of m3gcore from Symbian^3 sources to 9.3
+Custom m3gcore.dll for Symbian 9.2-9.4

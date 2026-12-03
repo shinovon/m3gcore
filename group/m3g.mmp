@@ -25,11 +25,10 @@ MACRO           M3G_BUILD_DLL
 
 armfpu softvfp
 MACRO M3G_GL_ES_1_1
-//MACRO M3G_FORCE_BUFFERED_RENDERING // fix for i8510
 //MACRO M3G_SOFT_FLOAT
 VERSION 10.1
 
-CAPABILITY      All -tcb //CAP_GENERAL_DLL
+CAPABILITY all -tcb
 
 // Modify default options to optimize for speed over size in this module.
 OPTION ARMCC -O3
