@@ -1270,7 +1270,7 @@ static void m3gConfigureGL(Interface *m3g)
 
 	info = glGetString(GL_RENDERER);
 
-    if (strstr((const char *)info, "HW")) {
+    if (strstr((const char *)info, "HW") || strstr((const char *)info, "GX")) {
         m3g->supportAntialiasing = M3G_TRUE;
     }
     else {
