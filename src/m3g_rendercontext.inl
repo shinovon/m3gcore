@@ -28,6 +28,7 @@
 
 #include <GLES/egl.h>
 #include "m3g_image.h"
+#include "m3g_interface.h"
 
 /*----------------------------------------------------------------------
  * Private functions
@@ -724,8 +725,12 @@ static M3Gbool m3gCanDirectRender(const RenderContext *ctx)
     if (surfaceType == SURFACE_IMAGE) {
         return M3G_FALSE;
     }
-    if (surfaceType == SURFACE_EGL) {
+    if (surfaceType == SURFACE_EGL || surfaceType == SURFACE_WINDOW) {
         return M3G_TRUE;
+    }
+    
+    if (m3gGeti8510BufferWorkaround(M3G_INTERFACE(ctx))) {
+        return M3G_FALSE;
     }
     
     /* First scan the context cache for a matching previously used

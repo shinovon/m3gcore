@@ -22,6 +22,10 @@ UID             0x1000008D 0x101F87E1
 
 MACRO           M3G_TARGET_SYMBIAN
 MACRO           M3G_BUILD_DLL
+armfpu softvfp
+MACRO M3G_GL_ES_1_1
+//MACRO M3G_FORCE_BUFFERED_RENDERING // fix for i8510
+//MACRO M3G_SOFT_FLOAT
 
 CAPABILITY      All -tcb //CAP_GENERAL_DLL
 
@@ -32,7 +36,7 @@ ALWAYS_BUILD_AS_ARM
 
 // Uncomment the following flags to enable ARMv6 and/or VFP optimizations.
 #define __ARMV6_SUPPORT
-#define __VFPV2_SUPPORT
+//#define __VFPV2_SUPPORT
 
 #ifdef __ARMV6_SUPPORT
 MACRO			M3G_HW_ARMV6
@@ -44,8 +48,6 @@ MACRO			M3G_HW_FLOAT
 MACRO			M3G_HW_FLOAT_VFPV2
 OPTION_REPLACE ARMCC --fpu softvfp+vfpv2 --fpmode fast
 #endif
-
-//MACRO M3G_SOFT_FLOAT
 
 
 #if defined(UDEB)

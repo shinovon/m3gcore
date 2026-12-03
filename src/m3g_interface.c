@@ -143,6 +143,7 @@ struct M3GInterfaceImpl
     M3Gbool supportAntialiasing;
     M3Gbool colorMaskWorkaround;
     M3Gbool twoSidedLightingWorkaround;
+    M3Gbool i8510BufferWorkaround;
 };
 
 #if defined(M3G_DEBUG)
@@ -1284,6 +1285,8 @@ static void m3gConfigureGL(Interface *m3g)
         m3g->colorMaskWorkaround = M3G_FALSE;
         m3g->twoSidedLightingWorkaround = M3G_FALSE;
     }
+    
+    m3g->i8510BufferWorkaround = strstr((const char *)info, "MBXLite with VGPLite") != 0;
 
     /* For testing purposes only */
 #   if defined(M3G_FORCE_MBX_WORKAROUNDS)
@@ -1445,6 +1448,11 @@ static M3Gbool m3gGetColorMaskWorkaround(Interface *m3g)
 static M3Gbool m3gGetTwoSidedLightingWorkaround(Interface *m3g)
 {
     return m3g->twoSidedLightingWorkaround;
+}
+
+static M3Gbool m3gGeti8510BufferWorkaround(Interface *m3g)
+{
+    return m3g->i8510BufferWorkaround;
 }
 
 /*!
